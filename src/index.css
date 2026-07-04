@@ -1,0 +1,139 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-serif: "Playfair Display", Georgia, serif;
+}
+
+:root {
+  --bg-black: #080808;
+  --card-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-border-glow: rgba(79, 70, 229, 0.3);
+  --primary: #4f46e5;
+  --secondary: #6366f1;
+  --accent: #818cf8;
+  --text-primary: #f0f0f0;
+  --text-secondary: rgba(255, 255, 255, 0.4);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-black);
+  color: var(--text-primary);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(79, 70, 229, 0.2);
+  border-radius: 0px;
+  border: 1px solid #080808;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(79, 70, 229, 0.5);
+}
+
+/* Scroll watcher bar */
+.scroll-watcher {
+  height: 2px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 9999;
+  background: var(--primary);
+  transform-origin: left;
+}
+
+/* Editorial Background grid pattern */
+.bg-grid-pattern {
+  background-size: 60px 60px;
+  background-image: linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+}
+
+/* Editorial Panel (Structured, sharp, clear lines) */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.015);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0px; /* Sharp corners for editorial aesthetic */
+  transition: all 0.3s ease;
+}
+
+.glass-panel:hover {
+  border-color: rgba(79, 70, 229, 0.4);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+/* Card hover glow */
+.hover-glow {
+  position: relative;
+  transition: all 0.4s ease;
+}
+
+.hover-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+  box-shadow: 0 0 20px rgba(79, 70, 229, 0.1);
+}
+
+.hover-glow:hover::after {
+  opacity: 1;
+}
+
+/* Custom gradient text */
+.text-gradient-primary {
+  background: linear-gradient(135deg, #ffffff 0%, #a5b4fc 60%, #4f46e5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Subtle editorial animations */
+@keyframes editorial-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal-animation {
+  animation: editorial-reveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Floating Animations for subtle decorative circles */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+.animate-float-1 {
+  animation: float 10s ease-in-out infinite;
+}
+
+.signature-canvas {
+  touch-action: none;
+  cursor: crosshair;
+}
